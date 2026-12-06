@@ -1,0 +1,6 @@
+{
+  "name": "Stagepass",
+  "description": "Full-stack event ticketing and booking platform with atomic seat reservations, tiered refunds, FIFO waitlists, and signed QR door check-in.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
