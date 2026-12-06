@@ -2,6 +2,7 @@ import { Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { api, ApiError } from './api/client.ts';
 import { AuthModal } from './components/AuthModal.tsx';
+import { BrandLogo } from './components/BrandLogo.tsx';
 import { EventDetailPanel } from './components/EventDetailPanel.tsx';
 import { MyTicketsView } from './components/MyTicketsView.tsx';
 import { OrganizerStudioView } from './components/OrganizerStudioView.tsx';
@@ -15,7 +16,7 @@ import {
 
 type AppTab = 'discover' | 'tickets' | 'organizer' | 'staff';
 
-const CATEGORIES = ['All', 'Music', 'Design', 'Culinary', 'Exhibition'] as const;
+const CATEGORIES = ['All', 'Tech', 'Music', 'Design', 'Culinary', 'Exhibition'] as const;
 
 export default function App() {
   const [tab, setTab] = useState<AppTab>('discover');
@@ -85,6 +86,9 @@ export default function App() {
   }
 
   function handleResumeCheckout(booking: BookingDto) {
+    setQuery('');
+    setCategory('All');
+    setOnlyAvailable(false);
     setResumeHold(booking);
     setSelectedEventId(booking.eventId);
     setTab('discover');
@@ -103,9 +107,10 @@ export default function App() {
               setResumeHold(null);
               setTab('discover');
             }}
-            className="text-xl font-display font-bold tracking-tight text-zinc-950 whitespace-nowrap shrink-0"
+            aria-label="DSA Group 40 Project home"
+            className="whitespace-nowrap shrink-0"
           >
-            Stagepass
+            <BrandLogo />
           </a>
 
           <nav
@@ -459,7 +464,7 @@ export default function App() {
 
       <footer className="border-t border-zinc-200 bg-white mt-16">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <span>Stagepass — Event Ticketing & Booking Platform</span>
+          <span>DSA Group 40 Project — Event Ticketing & Booking Platform</span>
           <span>Payments are simulated; no real money moves.</span>
         </div>
       </footer>

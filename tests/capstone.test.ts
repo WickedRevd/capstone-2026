@@ -38,7 +38,7 @@ function createTestHarness() {
 test('Domain: integer money math, stable mergeSort, FIFO WaitlistQueue, and state machine', () => {
   assert.equal(multiplyCents(4950, 3), 14850);
   assert.equal(percentageOfCents(8500, 25), 2125);
-  assert.equal(formatCents(12000), '$120.00');
+  assert.equal(formatCents(12000), '₦120.00');
 
   const items = [
     { id: 'a', price: 200 },
@@ -81,7 +81,7 @@ test('Hard Problem 1 (Overselling): 50 concurrent HTTP requests for 1 last seat 
     description: 'Only 1 seat',
     category: 'Music',
     venue: 'Hall A',
-    city: 'Berlin',
+    city: 'Lagos',
     startsAt: new Date(getNow() + 10 * 86400_000).toISOString(),
     published: true,
     tiers: [{ name: 'Last Seat', priceCents: 10000, capacity: 1 }],
@@ -187,7 +187,7 @@ test('Hard Problem 2 (Refunds): tiered policy accuracy and single-release seat i
     description: 'Testing single release',
     category: 'Design',
     venue: 'Atrium',
-    city: 'Zurich',
+    city: 'Abuja',
     startsAt: new Date(getNow() + 72 * HOUR).toISOString(),
     published: true,
     tiers: [{ name: 'Standard', priceCents: 12000, capacity: 5 }],
@@ -252,7 +252,7 @@ test('Hard Problem 3 (Waitlists & Controllable Clock): FIFO offer cascades when 
     description: '1 seat capacity',
     category: 'Music',
     venue: 'Jazz Cellar',
-    city: 'Chicago',
+    city: 'Ibadan',
     startsAt: new Date(getNow() + 10 * 86400_000).toISOString(),
     published: true,
     tiers: [{ name: 'Table', priceCents: 8000, capacity: 1 }],
@@ -337,7 +337,7 @@ test('Security & QR Check-In: rejects forged tokens, duplicate scans, and unassi
     description: 'Signed QR test',
     category: 'Exhibition',
     venue: 'Gallery 1',
-    city: 'London',
+    city: 'Port Harcourt',
     startsAt: new Date(getNow() + 5 * 86400_000).toISOString(),
     published: true,
     tiers: [{ name: 'Entry', priceCents: 4000, capacity: 10 }],

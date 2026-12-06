@@ -34,9 +34,9 @@ export function percentageOfCents(totalCents: number, percent: number): number {
   return Math.floor((totalCents * percent) / 100);
 }
 
-export function formatCents(cents: number, currency = 'USD'): string {
+export function formatCents(cents: number, currency = 'NGN'): string {
   const safe = Number.isFinite(cents) ? cents : 0;
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-NG', {
     style: 'currency',
     currency,
     minimumFractionDigits: 2,

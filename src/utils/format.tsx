@@ -3,9 +3,9 @@ import { useState } from 'react';
 
 export function formatCents(cents: number): string {
   const safe = Number.isFinite(cents) ? cents : 0;
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-NG', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'NGN',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(safe / 100);

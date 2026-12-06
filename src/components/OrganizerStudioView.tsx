@@ -45,13 +45,13 @@ export function OrganizerStudioView({
   const [staffEmailsInput, setStaffEmailsInput] = useState('sam@stagepass.demo');
   const [publishNow, setPublishNow] = useState(true);
   const [tiersInput, setTiersInput] = useState<
-    Array<{ name: string; priceDollars: string; capacity: string }>
-  >([{ name: 'General Admission', priceDollars: '75.00', capacity: '50' }]);
+    Array<{ name: string; priceNaira: string; capacity: string }>
+  >([{ name: 'Regular Admission', priceNaira: '15000.00', capacity: '50' }]);
 
   // Staff assignment & quick tier add for selected event
   const [editStaffInput, setEditStaffInput] = useState('');
   const [newTierName, setNewTierName] = useState('');
-  const [newTierPrice, setNewTierPrice] = useState('45.00');
+  const [newTierPrice, setNewTierPrice] = useState('10000.00');
   const [newTierCapacity, setNewTierCapacity] = useState('25');
 
   const loadEvents = useCallback(async () => {
@@ -149,7 +149,7 @@ export function OrganizerStudioView({
     try {
       const tiers = tiersInput.map((t) => ({
         name: t.name.trim(),
-        priceCents: Math.round(Number(t.priceDollars) * 100),
+        priceCents: Math.round(Number(t.priceNaira) * 100),
         capacity: Number(t.capacity),
       }));
       const staffEmails = staffEmailsInput
@@ -253,7 +253,7 @@ export function OrganizerStudioView({
             Organizer Studio
           </h1>
           <p className="text-sm text-zinc-600 mt-1">
-            Publish events, configure integer-cent tiers, assign door staff, and inspect
+            Publish events, configure integer-kobo tiers, assign door staff, and inspect
             bookings for your own events.
           </p>
         </div>
@@ -325,6 +325,7 @@ export function OrganizerStudioView({
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-3 py-2 text-sm border border-zinc-300 bg-white focus:outline-none focus:border-zinc-950"
               >
+                <option value="Tech">Tech</option>
                 <option value="Music">Music</option>
                 <option value="Design">Design</option>
                 <option value="Culinary">Culinary</option>
@@ -340,7 +341,7 @@ export function OrganizerStudioView({
                 required
                 value={venue}
                 onChange={(e) => setVenue(e.target.value)}
-                placeholder="Cedar Hall"
+                placeholder="MUSON Centre"
                 className="w-full px-3 py-2 text-sm border border-zinc-300 focus:outline-none focus:border-zinc-950"
               />
             </div>
@@ -353,7 +354,7 @@ export function OrganizerStudioView({
                 required
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="Berlin"
+                placeholder="Lagos"
                 className="w-full px-3 py-2 text-sm border border-zinc-300 focus:outline-none focus:border-zinc-950"
               />
             </div>
@@ -418,7 +419,7 @@ export function OrganizerStudioView({
                 onClick={() =>
                   setTiersInput((prev) => [
                     ...prev,
-                    { name: 'VIP', priceDollars: '140.00', capacity: '20' },
+                    { name: 'VIP', priceNaira: '30000.00', capacity: '20' },
                   ])
                 }
                 className="text-xs font-medium text-zinc-900 underline"
@@ -445,13 +446,13 @@ export function OrganizerStudioView({
                   step="0.01"
                   min="0"
                   required
-                  value={tier.priceDollars}
+                  value={tier.priceNaira}
                   onChange={(e) => {
                     const copy = [...tiersInput];
-                    copy[idx] = { ...copy[idx], priceDollars: e.target.value };
+                    copy[idx] = { ...copy[idx], priceNaira: e.target.value };
                     setTiersInput(copy);
                   }}
-                  placeholder="Price ($)"
+                  placeholder="Price (₦)"
                   className="col-span-3 px-3 py-2 text-sm border border-zinc-300 tabular-nums"
                 />
                 <input
@@ -646,7 +647,7 @@ export function OrganizerStudioView({
                       required
                       value={newTierPrice}
                       onChange={(e) => setNewTierPrice(e.target.value)}
-                      placeholder="Price ($)"
+                      placeholder="Price (₦)"
                       className="col-span-3 px-3 py-1.5 text-xs border border-zinc-300 tabular-nums"
                     />
                     <input

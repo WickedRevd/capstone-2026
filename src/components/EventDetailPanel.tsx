@@ -72,6 +72,10 @@ export function EventDetailPanel({
   );
 
   const isAttendee = user?.role === 'ATTENDEE';
+  const isHoldExpired =
+    heldBooking?.holdExpiresAt !== null &&
+    heldBooking?.holdExpiresAt !== undefined &&
+    nowMs > new Date(heldBooking.holdExpiresAt).getTime();
 
   async function handleHoldSeats() {
     if (!token || !user) {
@@ -284,6 +288,30 @@ export function EventDetailPanel({
               </div>
             </div>
           ) : heldBooking ? (
+            isHoldExpired ? (
+              <div className="space-y-4">
+                <div className="border-b border-zinc-200 pb-4">
+                  <p className="text-xs font-medium text-red-700">Hold Expired</p>
+                  <h2 className="text-lg font-display font-semibold text-zinc-950 mt-0.5">
+                    Your seat hold timed out
+                  </h2>
+                </div>
+                <p className="text-sm text-zinc-600">
+                  Unpaid seats are released automatically back to inventory or the next
+                  waitlist attendee when the 5-minute checkout timer expires.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHeldBooking(null);
+                    onEventUpdated();
+                  }}
+                  className="w-full py-2.5 px-4 text-sm font-medium text-white bg-zinc-950 hover:bg-zinc-800 transition-colors"
+                >
+                  Select Tickets Again
+                </button>
+              </div>
+            ) : (
             <div className="space-y-5">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
                 <div>
@@ -391,6 +419,7 @@ export function EventDetailPanel({
                 </button>
               </form>
             </div>
+            )
           ) : (
             <div className="space-y-6">
               <div>

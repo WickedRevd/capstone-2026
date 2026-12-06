@@ -2,6 +2,7 @@ import { X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { api, ApiError } from '../api/client.ts';
 import type { UserRole, UserSummary } from '../types.ts';
+import { BrandLogo } from './BrandLogo.tsx';
 
 interface AuthModalProps {
   open: boolean;
@@ -93,16 +94,21 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
     >
       <div className="w-full max-w-md bg-white border border-zinc-200 p-6 md:p-8 relative">
         <div className="flex items-start justify-between gap-4 mb-6">
-          <div>
-            <h2
-              id="auth-modal-title"
-              className="text-xl font-semibold tracking-tight text-zinc-950"
-            >
-              {mode === 'login' ? 'Sign in to Stagepass' : 'Create your account'}
-            </h2>
-            <p className="text-sm text-zinc-600 mt-1">
-              Book tickets, manage events, or verify passes at the door.
-            </p>
+          <div className="space-y-3">
+            <BrandLogo size="sm" showText={false} />
+            <div>
+              <h2
+                id="auth-modal-title"
+                className="text-xl font-semibold tracking-tight text-zinc-950"
+              >
+                {mode === 'login'
+                  ? 'Sign in to DSA Group 40 Project'
+                  : 'Create your account'}
+              </h2>
+              <p className="text-sm text-zinc-600 mt-1">
+                Book tickets, manage events, or verify passes at the door.
+              </p>
+            </div>
           </div>
           <button
             type="button"
