@@ -52,13 +52,13 @@ test('Domain: integer money math, stable mergeSort, FIFO WaitlistQueue, and stat
   );
 
   const q = new WaitlistQueue<string>();
-  assert.equal(q.enqueue('u1', 'Ada'), true);
-  assert.equal(q.enqueue('u1', 'Ada'), false);
-  assert.equal(q.enqueue('u2', 'Bayo'), true);
-  assert.equal(q.enqueue('u3', 'Chidi'), true);
-  assert.equal(q.remove('u2'), 'Bayo');
-  assert.equal(q.dequeue(), 'Ada');
-  assert.equal(q.dequeue(), 'Chidi');
+  assert.equal(q.enqueue('u1', 'Abigail'), true);
+  assert.equal(q.enqueue('u1', 'Abigail'), false);
+  assert.equal(q.enqueue('u2', 'Blossom'), true);
+  assert.equal(q.enqueue('u3', 'Chidiebere'), true);
+  assert.equal(q.remove('u2'), 'Blossom');
+  assert.equal(q.dequeue(), 'Abigail');
+  assert.equal(q.dequeue(), 'Chidiebere');
   assert.equal(q.size, 0);
 
   assert.throws(

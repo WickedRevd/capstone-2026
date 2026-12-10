@@ -13,67 +13,67 @@ const service = new TicketingService(db, {
 });
 
 const org = service.registerUser({
-  name: 'Maya Lin',
-  email: 'maya@demo.local',
+  name: 'AKURA BEMGBA JAMES',
+  email: 'akura@demo.local',
   password: 'DemoPassword!1',
   role: 'ORGANIZER',
 }).user;
 
-const ada = service.registerUser({
-  name: 'Ada Okafor',
-  email: 'ada@demo.local',
+const blossom = service.registerUser({
+  name: 'Blossom',
+  email: 'blossom@demo.local',
   password: 'DemoPassword!1',
   role: 'ATTENDEE',
 }).user;
 
-const bayo = service.registerUser({
-  name: 'Bayo Adeyemi',
-  email: 'bayo@demo.local',
+const chidiebere = service.registerUser({
+  name: 'Chidiebere Nwachukwu',
+  email: 'chidiebere@demo.local',
   password: 'DemoPassword!1',
   role: 'ATTENDEE',
 }).user;
 
 const event = service.createEvent(org, {
-  title: 'Cedar Hall Chamber Night',
-  subtitle: 'Intimate acoustic showcase',
+  title: 'GIG AND BITES RESOURCES AI BOOTCAMP',
+  subtitle: 'Hands-on AI engineering showcase',
   description: 'Three seats only for demonstration.',
-  category: 'Music',
-  venue: 'Cedar Hall',
-  city: 'Lagos',
+  category: 'Tech',
+  venue: 'ICT College of Education, Katsina-Ala',
+  city: 'Katsina-Ala',
   startsAt: new Date(now + 10 * 24 * 60 * 60 * 1000).toISOString(),
   published: true,
-  tiers: [{ name: 'Front Row', priceCents: 5000, capacity: 3 }],
+  tiers: [{ name: 'Front Row', priceCents: 500000, capacity: 3 }],
 });
 
 const tierId = event.tiers[0].id;
-const adaHold = service.createBookingHold(ada, { eventId: event.id, tierId, qty: 2 });
-const adaConfirmed = service.confirmBookingPayment(ada, adaHold.id, {
-  cardholderName: 'Ada Okafor',
+const blossomHold = service.createBookingHold(blossom, { eventId: event.id, tierId, qty: 2 });
+const blossomConfirmed = service.confirmBookingPayment(blossom, blossomHold.id, {
+  cardholderName: 'Blossom',
   cardNumber: '4242424242424242',
   expiry: '12/28',
   cvc: '424',
 });
-console.log(`Ada booked 2 of 3 seats (${adaConfirmed.bookingRef}, ${formatCents(adaConfirmed.totalCents)})`);
+console.log(`Blossom booked 2 of 3 seats (${blossomConfirmed.bookingRef}, ${formatCents(blossomConfirmed.totalCents)})`);
 
 try {
-  service.createBookingHold(bayo, { eventId: event.id, tierId, qty: 2 });
+  service.createBookingHold(chidiebere, { eventId: event.id, tierId, qty: 2 });
 } catch (err) {
-  console.log(`Bayo refused for asking for 2 when 1 is left: ${(err as Error).message}`);
+  console.log(`Chidiebere Nwachukwu refused for asking for 2 when 1 is left: ${(err as Error).message}`);
 }
 
-const adaSingleHold = service.createBookingHold(ada, { eventId: event.id, tierId, qty: 1 });
-service.confirmBookingPayment(ada, adaSingleHold.id, {
-  cardholderName: 'Ada Okafor',
+const blossomSingleHold = service.createBookingHold(blossom, { eventId: event.id, tierId, qty: 1 });
+service.confirmBookingPayment(blossom, blossomSingleHold.id, {
+  cardholderName: 'Blossom',
   cardNumber: '4242424242424242',
   expiry: '12/28',
   cvc: '424',
 });
 
-const wlBayo = service.joinWaitlist(bayo, { eventId: event.id, tierId, qty: 1 });
-console.log(`Bayo joined FIFO waitlist at position #${wlBayo.position}`);
+const wlChidiebere = service.joinWaitlist(chidiebere, { eventId: event.id, tierId, qty: 1 });
+console.log(`Chidiebere Nwachukwu joined FIFO waitlist at position #${wlChidiebere.position}`);
 
-const cancelled = service.cancelBooking(ada, adaConfirmed.id);
-console.log(`Ada cancelled ${cancelled.bookingRef}; refund=${formatCents(cancelled.refundCents)}`);
+const cancelled = service.cancelBooking(blossom, blossomConfirmed.id);
+console.log(`Blossom cancelled ${cancelled.bookingRef}; refund=${formatCents(cancelled.refundCents)}`);
 
-const bayoQueue = service.listUserWaitlist(bayo.id);
-console.log(`Bayo waitlist status is now ${bayoQueue[0].status} (offer expires ${bayoQueue[0].offerExpiresAt})`);
+const chidiebereQueue = service.listUserWaitlist(chidiebere.id);
+console.log(`Chidiebere Nwachukwu waitlist status is now ${chidiebereQueue[0].status} (offer expires ${chidiebereQueue[0].offerExpiresAt})`);

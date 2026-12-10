@@ -42,7 +42,7 @@ export function OrganizerStudioView({
     const d = new Date(Date.now() + 14 * 86400_000);
     return d.toISOString().slice(0, 16);
   });
-  const [staffEmailsInput, setStaffEmailsInput] = useState('sam@stagepass.demo');
+  const [staffEmailsInput, setStaffEmailsInput] = useState('abigail@dsa40.demo');
   const [publishNow, setPublishNow] = useState(true);
   const [tiersInput, setTiersInput] = useState<
     Array<{ name: string; priceNaira: string; capacity: string }>
@@ -105,7 +105,7 @@ export function OrganizerStudioView({
           Organizer Studio
         </h1>
         <p className="text-sm text-zinc-600">
-          Sign in with an Organizer account (or try Maya Lin in the demo menu) to
+          Sign in with an Organizer account (or try AKURA BEMGBA JAMES in the demo menu) to
           publish events and manage ticket tiers.
         </p>
         <button
@@ -378,7 +378,7 @@ export function OrganizerStudioView({
                 type="text"
                 value={staffEmailsInput}
                 onChange={(e) => setStaffEmailsInput(e.target.value)}
-                placeholder="sam@stagepass.demo"
+                placeholder="abigail@dsa40.demo"
                 className="w-full px-3 py-2 text-sm border border-zinc-300 focus:outline-none focus:border-zinc-950"
               />
             </div>
@@ -681,7 +681,7 @@ export function OrganizerStudioView({
                       type="text"
                       value={editStaffInput}
                       onChange={(e) => setEditStaffInput(e.target.value)}
-                      placeholder="sam@stagepass.demo"
+                      placeholder="abigail@dsa40.demo"
                       className="w-full px-3 py-1.5 text-xs border border-zinc-300"
                     />
                   </div>

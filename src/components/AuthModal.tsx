@@ -17,27 +17,27 @@ const DEMO_ACCOUNTS: Array<{
   password: string;
 }> = [
   {
-    label: 'Ada Okafor',
+    label: 'Blossom',
     roleLabel: 'Attendee',
-    email: 'ada@stagepass.demo',
+    email: 'blossom@dsa40.demo',
     password: 'StagepassDemo!1',
   },
   {
-    label: 'Bayo Adeyemi',
+    label: 'Chidiebere Nwachukwu',
     roleLabel: 'Attendee (Waitlist)',
-    email: 'bayo@stagepass.demo',
+    email: 'chidiebere@dsa40.demo',
     password: 'StagepassDemo!1',
   },
   {
-    label: 'Maya Lin',
+    label: 'AKURA BEMGBA JAMES',
     roleLabel: 'Organizer',
-    email: 'maya@stagepass.demo',
+    email: 'akura@dsa40.demo',
     password: 'StagepassDemo!1',
   },
   {
-    label: 'Samira Patel',
+    label: 'Abigail Adebayo',
     roleLabel: 'Door Staff',
-    email: 'sam@stagepass.demo',
+    email: 'abigail@dsa40.demo',
     password: 'StagepassDemo!1',
   },
 ];
@@ -162,7 +162,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ada Okafor"
+                placeholder="Abigail Adebayo"
                 className="w-full px-3 py-2.5 text-sm border border-zinc-300 bg-white text-zinc-950 focus:outline-none focus:border-zinc-950"
               />
             </div>

@@ -69,7 +69,7 @@ export function StaffScannerView({
           Door Check-In Console
         </h1>
         <p className="text-sm text-zinc-600">
-          Sign in with an assigned Staff account (such as Samira Patel in the demo menu)
+          Sign in with an assigned Staff account (such as Abigail Adebayo in the demo menu)
           to verify signed QR passes at the door.
         </p>
         <button
